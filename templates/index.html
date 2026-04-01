@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>🚗Uber Customer Management System</h2>
+
+    <!-- Add Form -->
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="mobile" placeholder="Mobile" required>
+        <input type="number" name="amount" placeholder="Amount" required>
+        <input type="text" name="location" placeholder="Location" required>
+        <button type="submit">Add Customer</button>
+    </form>
+
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Amount</th>
+            <th>Location</th>
+        
+            
+        </tr>
+
+        {% for c in customers %}
+        <tr>
+            <form action="/update" method="POST">
+                <td><input type="text" name="name" value="{{c[0]}}"></td>
+                <td><input type="text" name="mobile" value="{{c[1]}}" readonly></td>
+                <td><input type="number" name="amount" value="{{c[2]}}"></td>
+                <td><input type="text" name="location" value="{{c[3]}}"></td>
+                <td>
+                    <button type="submit" class="update">Update</button>
+                    <a href="/delete/{{c[1]}}" class="delete">Delete</a>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+<BR>   
+<footer>
+    Developed by <span>Saji</span> 🚀
+</footer>
+</body>
+</html>
